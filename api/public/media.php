@@ -1,0 +1,17 @@
+<?php
+require_once '../../config/database.php';
+
+header('Content-Type: application/json');
+header('Access-Control-Allow-Origin: *');
+
+$conn = getDBConnection();
+$stmt = $conn->prepare("SELECT * FROM media ORDER BY created_at DESC");
+$stmt->execute();
+$result = $stmt->get_result();
+$data = [];
+while ($row = $result->fetch_assoc()) {
+    $data[] = $row;
+}
+echo json_encode(['success' => true, 'data' => $data]);
+$stmt->close();
+closeDBConnection($conn);
